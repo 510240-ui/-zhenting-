@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="一個簡潔好用的單字卡網站，支援新增、複習與翻面學習。"
+    />
+    <title>Wordly — 單字卡學習</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#" aria-label="Wordly 首頁">
+          <span class="brand-mark">W</span>
+          <span>Wordly</span>
+        </a>
+        <div class="header-actions">
+          <span class="saved-note" id="savedNote">已自動儲存</span>
+          <button class="button button-secondary" id="openAddButton" type="button">
+            <span aria-hidden="true">＋</span>
+            新增單字
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div>
+            <p class="eyebrow">DAILY VOCABULARY</p>
+            <h1>今天也來學一點<br /><em>新單字吧。</em></h1>
+            <p class="hero-copy">
+              每天一點點，累積成你的語言力量。翻開卡片，開始今天的複習。
+            </p>
+          </div>
+          <div class="hero-stats" aria-label="學習統計">
+            <div>
+              <strong id="totalCount">0</strong>
+              <span>總單字數</span>
+            </div>
+            <div>
+              <strong id="masteredCount">0</strong>
+              <span>已掌握</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="study-section" aria-labelledby="studyHeading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">TODAY'S SESSION</p>
+              <h2 id="studyHeading">單字複習</h2>
+            </div>
+            <span class="card-counter" id="cardCounter">0 / 0</span>
+          </div>
+
+          <div class="study-layout">
+            <div class="card-column">
+              <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="翻轉單字卡">
+                <div class="flashcard-inner" id="flashcardInner">
+                  <div class="flashcard-face flashcard-front">
+                    <span class="card-label">WORD</span>
+                    <p class="word" id="frontWord">開始新增單字</p>
+                    <p class="pronunciation" id="frontPronunciation">點擊卡片查看解釋</p>
+                    <span class="flip-hint">點擊翻面 <span aria-hidden="true">↻</span></span>
+                  </div>
+                  <div class="flashcard-face flashcard-back">
+                    <span class="card-label">MEANING</span>
+                    <p class="meaning" id="backMeaning">建立第一張單字卡，開始學習吧！</p>
+                    <p class="example" id="backExample"></p>
+                    <span class="flip-hint">點擊翻回 <span aria-hidden="true">↻</span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="study-controls">
+                <button class="icon-button" id="previousButton" type="button" aria-label="上一張">←</button>
+                <button class="button button-primary" id="masteredButton" type="button">
+                  <span aria-hidden="true">✓</span>
+                  我記得了
+                </button>
+                <button class="icon-button" id="nextButton" type="button" aria-label="下一張">→</button>
+              </div>
+              <div class="progress-track" aria-label="複習進度">
+                <span id="progressBar"></span>
+              </div>
+            </div>
+
+            <aside class="word-list-panel">
+              <div class="list-header">
+                <h3>我的單字庫</h3>
+                <button class="text-button" id="clearButton" type="button">清除全部</button>
+              </div>
+              <label class="search-field">
+                <span aria-hidden="true">⌕</span>
+                <input id="searchInput" type="search" placeholder="搜尋單字…" autocomplete="off" />
+              </label>
+              <div class="word-list" id="wordList"></div>
+            </aside>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>WORDLY · LEARN A LITTLE EVERY DAY</span>
+        <span>你的單字，存於此裝置</span>
+      </footer>
+    </div>
+
+    <dialog class="add-dialog" id="addDialog">
+      <form method="dialog" id="cardForm">
+        <div class="dialog-header">
+          <div>
+            <p class="eyebrow">NEW FLASHCARD</p>
+            <h2>新增單字卡</h2>
+          </div>
+          <button class="dialog-close" id="closeDialogButton" type="button" aria-label="關閉">×</button>
+        </div>
+        <label>
+          單字
+          <input id="wordInput" name="word" type="text" maxlength="60" placeholder="例如：serendipity" required />
+        </label>
+        <label>
+          發音（選填）
+          <input id="pronunciationInput" name="pronunciation" type="text" maxlength="80" placeholder="例如：/ˌserənˈdipəti/" />
+        </label>
+        <label>
+          中文意思
+          <input id="meaningInput" name="meaning" type="text" maxlength="120" placeholder="例如：意外發現美好事物的能力" required />
+        </label>
+        <label>
+          例句（選填）
+          <textarea id="exampleInput" name="example" rows="3" maxlength="180" placeholder="例如：Finding this café was pure serendipity."></textarea>
+        </label>
+        <button class="button button-primary dialog-submit" type="submit">加入單字庫</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
